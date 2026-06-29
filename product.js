@@ -4,72 +4,98 @@ let id = data.get("id");
 
 console.log(id);
 
-let url = "https://dummyjson.com/products/"+id;
+let url = "https://dummyjson.com/products/" + id;
 
 fetch(url)
 
-.then((res)=>{
+    .then((res) => {
 
-    return res.json();
+        return res.json();
 
-})
+    })
 
-.then((data)=>{
+    .then((data) => {
 
-    console.log(data);
+        console.log(data);
 
-    let main = document.querySelector("main");
+        let main = document.querySelector("main");
 
-    let card = document.createElement("div");
+        let card = document.createElement("div");
 
-    card.classList.add("card");
+        card.classList.add("card");
 
-    let image = document.createElement("img");
+        let image = document.createElement("img");
 
-    image.src = data.thumbnail;
+        image.src = data.thumbnail;
 
-    let title = document.createElement("h3");
+        let title = document.createElement("h3");
 
-    title.innerText = data.title;
+        title.innerText = data.title;
 
-    let description = document.createElement("p");
+        let description = document.createElement("p");
 
-    description.innerText = data.description;
+        description.innerText = data.description;
 
-    let price = document.createElement("p");
+        let price = document.createElement("p");
 
-    price.innerText = "₹ "+Math.ceil(data.price*95);
+        price.innerText = "₹ " + Math.ceil(data.price * 95);
 
-    let category = document.createElement("p");
+        let category = document.createElement("p");
 
-    category.innerText = "Category : "+data.category;
+        category.innerText = "Category : " + data.category;
 
-    let button = document.createElement("button");
+        let button = document.createElement("button");
 
-    button.innerText="Add To Cart";
+        button.innerText = "Add To Cart";
 
-    card.append(
+        button.addEventListener("click", () => {
 
-        image,
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-        title,
+            let index = cart.findIndex((item) => item.id === data.id);
 
-        description,
+            if (index == -1) {
 
-        category,
+                cart.push({
+                    ...data,
+                    quantity: 1
+                });
 
-        price,
+            }
+            else {
 
-        button
+                cart[index].quantity++;
 
-    );
+            }
 
-    main.append(card);
+            localStorage.setItem("cart", JSON.stringify(cart));
 
-})
+            window.location.href = "cart.html";
 
-.catch((err)=>{
+        });
 
-    console.log(err);
+        card.append(
 
-})
+            image,
+
+            title,
+
+            description,
+
+            category,
+
+            price,
+
+            button
+
+        );
+
+        main.append(card);
+
+    })
+
+    .catch((err) => {
+
+        console.log(err);
+
+    })
